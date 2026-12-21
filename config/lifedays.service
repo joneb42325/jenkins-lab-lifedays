@@ -1,0 +1,15 @@
+[Unit]
+Description=LifeDays web application
+After=network.target
+
+[Service]
+User=vladyslav
+Group=vladyslav
+WorkingDirectory=/opt/app/current
+ExecStart=/opt/app/current/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
