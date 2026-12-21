@@ -60,9 +60,7 @@ curl -sS -o /dev/null -w "HTTP %{http_code}\n" http://127.0.0.1/
 
 ## Скріншоти
 
-* `docs/screenshots/01-nodes-online.png` — стан вузлів у Jenkins (`jenkins-agent` онлайн).
-* `docs/screenshots/02-check-agent.png` — успішний запуск `check-agent`.
-* `docs/screenshots/03-master-and-deploy-ip.png` — перевірка мережі та hostname вузлів.
-* `docs/screenshots/04-deploy-test-success.png` — лог `deploy-test` і вміст `/opt/app/app.txt`.
-* `docs/screenshots/05-lifedays-pipeline-success.png` — успішний прогін `lifedays-pipeline` (`Test`, `Package`, `Deploy`).
-* `docs/screenshots/06-deploy-server-health.png` — статус `lifedays.service` та відповіді `/health` і `/` через Nginx.
+- `docs/screenshots/01-nodes-online.png` — стан вузлів у Jenkins (`jenkins-agent` онлайн).
+- `docs/screenshots/02-master-and-deploy-ip.png` — перевірка мережі та `hostname` вузлів.
+- `docs/screenshots/03-lifedays-pipeline-success.png` — успішний прогін `lifedays-pipeline` (`Test`, `Package`, `Deploy`).
+- `docs/screenshots/04-deploy-server-health.png` — статус `lifedays.service` та відповіді `/health` і `/` через Nginx.
