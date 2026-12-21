@@ -17,11 +17,12 @@ pipeline {
     stage('Package') {
       steps {
         sh '''
-          tar -czf "${BUILD_NUMBER}.tar.gz" \
+          rm -f "../${BUILD_NUMBER}.tar.gz"
+          tar -czf "../${BUILD_NUMBER}.tar.gz" \
             --exclude='.git' \
             --exclude='.venv' \
+            --exclude='.pytest_cache' \
             --exclude='__pycache__' \
-            --exclude='*.tar.gz' \
             .
         '''
       }
@@ -35,12 +36,17 @@ pipeline {
         )]) {
           sh '''
             ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no "${SSH_USER}@${DEPLOY_HOST}" "mkdir -p ${DEPLOY_DIR}/incoming"
-            scp -i "$SSH_KEY" -o StrictHostKeyChecking=no "${BUILD_NUMBER}.tar.gz" "${SSH_USER}@${DEPLOY_HOST}:${DEPLOY_DIR}/incoming/${BUILD_NUMBER}.tar.gz"
+            scp -i "$SSH_KEY" -o StrictHostKeyChecking=no "../${BUILD_NUMBER}.tar.gz" "${SSH_USER}@${DEPLOY_HOST}:${DEPLOY_DIR}/incoming/${BUILD_NUMBER}.tar.gz"
             scp -i "$SSH_KEY" -o StrictHostKeyChecking=no scripts/deploy.sh "${SSH_USER}@${DEPLOY_HOST}:${DEPLOY_DIR}/deploy.sh"
             ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no "${SSH_USER}@${DEPLOY_HOST}" "chmod +x ${DEPLOY_DIR}/deploy.sh && ${DEPLOY_DIR}/deploy.sh ${BUILD_NUMBER}"
           '''
         }
       }
+    }
+  }
+  post {
+    always {
+      sh 'rm -f "../${BUILD_NUMBER}.tar.gz"'
     }
   }
 }
